@@ -15,4 +15,7 @@ Third-party components
                                           SIL Open Font License 1.1 (https://github.com/SolidZORO/zpix-pixel-font).
                                           Copyright (c) SolidZORO. The font itself is not included.
   SDL3                                    zlib license, https://libsdl.org (shipped as a library with the macOS / Windows builds)
-  Beetle/Mednafen WonderSwan libretro core  GPLv2; not included, never shipped.
+  Beetle/Mednafen WonderSwan libretro core  GPLv2. The Windows download contains the unmodified libretro build
+                                          (ws/mednafen_wswan_libretro.dll, a separate program that 2GRecomp loads at run time)
+                                          with its licence text (ws/COPYING-GPLv2.txt); its source code is at
+                                          https://github.com/libretro/beetle-wswan-libretro .

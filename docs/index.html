@@ -58,8 +58,6 @@
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
   .card h3 { margin: 0 0 6px; font-size: 18px; }
   .card p { margin: 0; color: var(--dim); font-size: 15px; }
-  .card .ico { font-size: 26px; margin-bottom: 8px; }
-
   .dl { display: flex; flex-direction: column; gap: 10px; }
   .dl .plat { font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
   .dl .meta { color: var(--dim); font-size: 13px; }
@@ -122,7 +120,7 @@
         <span data-lang="en">Load your own ROM and play Super Robot Wars 2G natively on Mac, Windows and Android: colourised graphics, 16:9 widescreen, enhanced audio, and the WonderSwan "enhanced" upgrade pack.</span>
       </p>
       <div class="cta">
-        <a class="btn primary" href="#download"><span data-lang="zh">⬇ 前往下載</span><span data-lang="en">⬇ Download</span></a>
+        <a class="btn primary" href="#download"><span data-lang="zh">前往下載</span><span data-lang="en">Download</span></a>
         <a class="btn" href="https://github.com/srwfanfan/2GRecomp/releases"><span data-lang="zh">所有版本</span><span data-lang="en">All releases</span></a>
       </div>
       <div class="ver" id="verLine"></div>
@@ -140,28 +138,22 @@
       <h2><span data-lang="zh">特色</span><span data-lang="en">Features</span></h2>
       <p class="sub"></p>
       <div class="grid">
-        <div class="card"><div class="ico">⚡</div>
-          <h3><span data-lang="zh">載入時重編譯</span><span data-lang="en">Load-time recompilation</span></h3>
+        <div class="card"><h3><span data-lang="zh">載入時重編譯</span><span data-lang="en">Load-time recompilation</span></h3>
           <p><span data-lang="zh">先用直譯器立刻開玩,背景把跑過的路徑編成原生碼,下次啟動直接載入。沒有編譯器的機器(Windows、Android)用直譯器,功能完全相同。</span>
              <span data-lang="en">Starts instantly in an interpreter while the paths you play are compiled to native code in the background and cached. Machines without a compiler (Windows, Android) simply keep the interpreter – same features.</span></p></div>
-        <div class="card"><div class="ico">🎨</div>
-          <h3><span data-lang="zh">逐圖塊彩色化</span><span data-lang="en">Per-tile colourisation</span></h3>
+        <div class="card"><h3><span data-lang="zh">逐圖塊彩色化</span><span data-lang="en">Per-tile colourisation</span></h3>
           <p><span data-lang="zh">灰階畫面依圖塊內容上色:地形、機體、人像、戰鬥與劇情畫面各有配色,還有多套主題。</span>
              <span data-lang="en">The grey screen is coloured tile by tile – terrain, mechs, portraits, battle and story scenes – with several themes.</span></p></div>
-        <div class="card"><div class="ico">🖥</div>
-          <h3><span data-lang="zh">16:9 寬螢幕與影音提質</span><span data-lang="en">16:9 widescreen &amp; polish</span></h3>
+        <div class="card"><h3><span data-lang="zh">16:9 寬螢幕與影音提質</span><span data-lang="en">16:9 widescreen &amp; polish</span></h3>
           <p><span data-lang="zh">地圖擴成寬螢幕、清晰或平滑縮放、帶限合成音源、殘響與立體聲選項、1x~1.75x 遊戲速度。</span>
              <span data-lang="en">Widescreen maps, crisp or smooth scaling, band-limited sound synthesis, reverb / stereo options and 1x–1.75x game speed.</span></p></div>
-        <div class="card"><div class="ico">🤖</div>
-          <h3><span data-lang="zh">WonderSwan 加強版升級包</span><span data-lang="en">WonderSwan upgrade pack</span></h3>
+        <div class="card"><h3><span data-lang="zh">WonderSwan 加強版升級包</span><span data-lang="en">WonderSwan upgrade pack</span></h3>
           <p><span data-lang="zh">你另外提供 Compact 2 的 ROM,就會在記憶體中補上古鐵、白騎士、響介、艾克塞蓮、新序章、戰鬥音樂與 Ex 模式。</span>
              <span data-lang="en">Add your own Compact 2 ROMs and the player patches in Alteisen, Weißritter, Kyosuke, Excellen, a new prologue, battle music and an Ex mode – in memory only.</span></p></div>
-        <div class="card"><div class="ico">🗾</div>
-          <h3><span data-lang="zh">中文版與日版 ROM</span><span data-lang="en">Chinese &amp; Japanese ROMs</span></h3>
+        <div class="card"><h3><span data-lang="zh">中文版與日版 ROM</span><span data-lang="en">Chinese &amp; Japanese ROMs</span></h3>
           <p><span data-lang="zh">繁體中文版與日版 SGB Enhanced ROM 都能載入、上色並套用升級包。</span>
              <span data-lang="en">Both the Traditional-Chinese ROM and the Japanese SGB-Enhanced ROM load, colourise and accept the upgrade pack.</span></p></div>
-        <div class="card"><div class="ico">📱</div>
-          <h3><span data-lang="zh">三個平台、觸控操作</span><span data-lang="en">Three platforms, touch controls</span></h3>
+        <div class="card"><h3><span data-lang="zh">三個平台、觸控操作</span><span data-lang="en">Three platforms, touch controls</span></h3>
           <p><span data-lang="zh">macOS、Windows 與 Android(含觸控選單)。起始畫面支援拖放與檔案選擇,也提供修理/補給經驗值與跳過戰鬥動畫等便利選項。</span>
              <span data-lang="en">macOS, Windows and Android (with a touch menu). Drag-and-drop or pick files on the start screen; quality-of-life options include repair/resupply EXP and skipping battle animations.</span></p></div>
       </div>
@@ -173,28 +165,28 @@
         <span data-lang="en">The latest release, hosted on GitHub Releases. The programs contain no ROM – bring your own.</span></p>
       <div class="grid">
         <div class="card dl">
-          <div class="plat">🍎 macOS <span class="tag">Apple Silicon</span></div>
+          <div class="plat">macOS <span class="tag">Apple Silicon</span></div>
           <div class="meta"><span data-lang="zh">macOS 26 以上、Apple Silicon(arm64)。</span><span data-lang="en">macOS 26 or later, Apple Silicon (arm64).</span></div>
           <div class="row">
             <a class="btn primary" data-asset="2GRecomp-macos-arm64.zip" href="https://github.com/srwfanfan/2GRecomp/releases/latest/download/2GRecomp-macos-arm64.zip"><span data-lang="zh">下載 ZIP</span><span data-lang="en">Download ZIP</span> <small class="sz"></small></a>
           </div>
         </div>
         <div class="card dl">
-          <div class="plat">🪟 Windows <span class="tag">x64</span> <span class="tag warn"><span data-lang="zh">實驗性</span><span data-lang="en">experimental</span></span></div>
+          <div class="plat">Windows <span class="tag">x64</span> <span class="tag warn"><span data-lang="zh">實驗性</span><span data-lang="en">experimental</span></span></div>
           <div class="meta"><span data-lang="zh">Windows 10 / 11 64 位元。解壓縮後執行 <code>2GRecomp.exe</code>,使用直譯器模式。由 CI 自動建置,尚在驗證中。</span><span data-lang="en">Windows 10 / 11, 64-bit. Unzip and run <code>2GRecomp.exe</code> (interpreter mode). Built by CI, still being validated.</span></div>
           <div class="row">
             <a class="btn primary" data-asset="2GRecomp-windows-x64.zip" href="https://github.com/srwfanfan/2GRecomp/releases/latest/download/2GRecomp-windows-x64.zip"><span data-lang="zh">下載 ZIP</span><span data-lang="en">Download ZIP</span> <small class="sz"></small></a>
           </div>
         </div>
         <div class="card dl">
-          <div class="plat">🤖 Android <span class="tag">arm64-v8a</span></div>
+          <div class="plat">Android <span class="tag">arm64-v8a</span></div>
           <div class="meta"><span data-lang="zh">Android 7.0(API 24)以上。直譯器模式,內建觸控選單;安裝時需允許「安裝未知來源應用程式」。</span><span data-lang="en">Android 7.0 (API 24)+. Interpreter mode with a touch menu; you need to allow installing from unknown sources.</span></div>
           <div class="row">
             <a class="btn primary" data-asset="2GRecomp-android-arm64.apk" href="https://github.com/srwfanfan/2GRecomp/releases/latest/download/2GRecomp-android-arm64.apk"><span data-lang="zh">下載 APK</span><span data-lang="en">Download APK</span> <small class="sz"></small></a>
           </div>
         </div>
         <div class="card dl">
-          <div class="plat">🧩 <span data-lang="zh">其他版本 / 回報問題</span><span data-lang="en">Other builds / feedback</span></div>
+          <div class="plat"><span data-lang="zh">其他版本 / 回報問題</span><span data-lang="en">Other builds / feedback</span></div>
           <div class="meta"><span data-lang="zh">免費提供。到 Releases 看全部歷史版本與更新說明,有問題請到 Issues 回報。</span><span data-lang="en">Free to use. Browse every release and its notes, and report problems in Issues.</span></div>
           <div class="row">
             <a class="btn" href="https://github.com/srwfanfan/2GRecomp/releases"><span data-lang="zh">所有版本</span><span data-lang="en">All releases</span></a>
@@ -226,7 +218,7 @@
 
     <section id="legal">
       <div class="notice">
-        <h3><span data-lang="zh">⚖ 非官方同人工具 · BYOR 聲明</span><span data-lang="en">⚖ Unofficial fan tool · BYOR statement</span></h3>
+        <h3><span data-lang="zh">非官方同人工具 · BYOR 聲明</span><span data-lang="en">Unofficial fan tool · BYOR statement</span></h3>
         <p><span data-lang="zh">2GRecomp 與 BANPRESTO / Bandai Namco 及 WonderSwan 相關權利人無關,也未獲其授權或背書。《超級機器人大戰》及相關名稱、角色、機體、圖像與音樂的權利屬於原權利人。</span>
            <span data-lang="en">2GRecomp is not affiliated with, authorised or endorsed by BANPRESTO / Bandai Namco or any WonderSwan rights holder. Super Robot Wars and all related names, characters, mechs, artwork and music belong to their respective owners.</span></p>
         <p><span data-lang="zh">本專案<b>不附帶、不下載、不散佈</b>任何 ROM、存檔、遊戲圖像或音樂;升級包只在記憶體中修補你自己載入的 ROM,不會把修改後的 ROM 寫回磁碟。第三方元件的授權聲明見 NOTICE。</span>

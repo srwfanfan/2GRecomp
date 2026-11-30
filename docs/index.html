@@ -86,6 +86,16 @@
   details summary { cursor: pointer; padding: 12px 0; font-weight: 600; }
   details p { color: var(--dim); margin: 0 0 14px; }
 
+
+  .log { display: grid; gap: 14px; }
+  .log .rel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; }
+  .log .rel h3 { margin: 0 0 6px; font-size: 17px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
+  .log .rel h3 a { color: var(--text); }
+  .log .rel h3 time { font-size: 13px; font-weight: 400; color: var(--dim); }
+  .log .rel ul { margin: 0; padding-left: 20px; color: var(--dim); font-size: 15px; }
+  .log .rel li { margin: 3px 0; }
+  .log .rel li b { color: var(--text); }
+
   footer { border-top: 1px solid var(--line); margin-top: 30px; padding: 28px 0 48px; color: var(--dim); font-size: 13.5px; text-align: center; }
   footer p { margin: 6px 0; }
 
@@ -103,6 +113,7 @@
     <nav>
       <a class="hide-sm" href="#features"><span data-lang="zh">特色</span><span data-lang="en">Features</span></a>
       <a class="hide-sm" href="#download"><span data-lang="zh">下載</span><span data-lang="en">Download</span></a>
+      <a class="hide-sm" href="#changelog"><span data-lang="zh">更新日誌</span><span data-lang="en">Changelog</span></a>
       <a class="hide-sm" href="#start"><span data-lang="zh">開始使用</span><span data-lang="en">Get started</span></a>
       <a href="https://github.com/srwfanfan/2GRecomp">GitHub</a>
       <button class="lang" id="langBtn" type="button">EN</button>
@@ -192,6 +203,46 @@
             <a class="btn" href="https://github.com/srwfanfan/2GRecomp/releases"><span data-lang="zh">所有版本</span><span data-lang="en">All releases</span></a>
             <a class="btn" href="https://github.com/srwfanfan/2GRecomp/issues"><span data-lang="zh">回報問題</span><span data-lang="en">Report an issue</span></a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="changelog">
+      <h2><span data-lang="zh">更新日誌</span><span data-lang="en">Changelog</span></h2>
+      <p class="sub"><span data-lang="zh">每個版本的重點。完整說明與歷史檔案在 <a href="https://github.com/srwfanfan/2GRecomp/releases">GitHub Releases</a>。</span>
+        <span data-lang="en">The highlights of each version. Full notes and older files are on <a href="https://github.com/srwfanfan/2GRecomp/releases">GitHub Releases</a>.</span></p>
+      <div class="log">
+        <div class="rel">
+          <h3><a href="https://github.com/srwfanfan/2GRecomp/releases/tag/v0.1.4">v0.1.4</a> <time>2026-12-01</time></h3>
+          <ul>
+          <li><span data-lang="zh"><b>修正武器改造</b>:載入升級包後,「改造 → 武器」整頁是空的(沒有資金與數值),按 A 買不了。繁中版與日版、三個平台都會中。</span><span data-lang="en"><b>Weapon remodel fixed</b>: with the upgrade pack loaded, the Remodel → Weapons page was blank (no funds or stats) and purchases did nothing. Both ROMs, all platforms.</span></li>
+          </ul>
+        </div>
+        <div class="rel">
+          <h3><a href="https://github.com/srwfanfan/2GRecomp/releases/tag/v0.1.3">v0.1.3</a> <time>2026-12-01</time></h3>
+          <ul>
+          <li><span data-lang="zh"><b>修正日版 ROM</b>:「略過戰鬥動畫」或「修復經驗值」開著時,序章標題卡會亂碼、之後出現白畫面。</span><span data-lang="en"><b>Japanese ROM fixed</b>: with Skip Battle Scenes or Repair Exp turned on, the prologue title card was garbled and the screen later turned white.</span></li>
+          </ul>
+        </div>
+        <div class="rel">
+          <h3><a href="https://github.com/srwfanfan/2GRecomp/releases/tag/v0.1.2">v0.1.2</a> <time>2026-12-01</time></h3>
+          <ul>
+          <li><span data-lang="zh"><b>Android</b>:點 Game Boy 卡片直接開檔案選擇器,可選單一 ROM(不再只能選資料夾)。</span><span data-lang="en"><b>Android</b>: the Game Boy card opens the file picker directly, so a single ROM can be chosen (no more folder-only picking).</span></li>
+          </ul>
+        </div>
+        <div class="rel">
+          <h3><a href="https://github.com/srwfanfan/2GRecomp/releases/tag/v0.1.1">v0.1.1</a> <time>2026-12-01</time></h3>
+          <ul>
+          <li><span data-lang="zh"><b>自動更新</b>:每次啟動檢查新版本;macOS / Windows 按「更新」後自動換檔並重開,Android 開系統安裝畫面。下載會先驗證 SHA-256。</span><span data-lang="en"><b>Auto-update</b>: checks for a new release at every start; macOS / Windows swap the files and restart by themselves, Android opens the system installer. Downloads are verified by SHA-256 first.</span></li>
+          <li><span data-lang="zh"><b>按鍵自訂</b>(F4)。</span><span data-lang="en"><b>Key customisation</b> (F4).</span></li>
+          <li><span data-lang="zh">Windows 的古鐵音樂與介面與 macOS 一致;封面圖改由網路載入。</span><span data-lang="en">Windows parity: Alteisen music and interface match macOS; box art is fetched from the network.</span></li>
+          </ul>
+        </div>
+        <div class="rel">
+          <h3><a href="https://github.com/srwfanfan/2GRecomp/releases/tag/v0.1.0">v0.1.0</a> <time>2026-11-30</time></h3>
+          <ul>
+          <li><span data-lang="zh">第一個公開版本:macOS、Windows(實驗性)、Android。BYOR,程式不含任何 ROM 或遊戲素材。</span><span data-lang="en">First public release: macOS, Windows (experimental) and Android. BYOR – no ROM or game assets included.</span></li>
+          </ul>
         </div>
       </div>
     </section>

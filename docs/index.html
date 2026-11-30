@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2GRecomp - 第二次機器人大戰G 原生化播放器</title>
+<meta name="description" content="2GRecomp:載入你自己的 ROM,在 macOS / Windows / Android 上原生執行《第2次超級機器人大戰G》。彩色化、16:9 寬螢幕、WonderSwan 加強版升級包。BYOR,不含任何遊戲內容。">
+<meta property="og:title" content="2GRecomp - 第二次機器人大戰G 原生化播放器">
+<meta property="og:description" content="BYOR 同人播放器:彩色化、16:9 寬螢幕、加強版升級包。macOS / Windows / Android 下載。">
+<meta property="og:image" content="logo.png">
+<link rel="icon" href="favicon.png">
+<style>
+  :root {
+    --bg: #07070a; --panel: #101015; --panel2: #16161d; --line: #25252f;
+    --text: #ececf1; --dim: #9a9aa8; --accent: #ff9a1f; --accent2: #ffc65a; --hot: #ff5a1f;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    background-image: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255,140,30,.18), transparent 70%);
+    background-repeat: no-repeat;
+  }
+  a { color: var(--accent2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  header.nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+  header.nav .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .3px; color: var(--text); }
+  header.nav .brand img { width: 32px; height: 32px; border-radius: 8px; image-rendering: pixelated; }
+  header.nav nav { display: flex; gap: 20px; align-items: center; font-size: 14px; }
+  header.nav nav a { color: var(--dim); }
+  header.nav nav a:hover { color: var(--text); text-decoration: none; }
+  .lang { background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 13px; cursor: pointer; }
+  .lang:hover { border-color: var(--accent); }
+
+  .hero { text-align: center; padding: 56px 0 40px; }
+  .hero img.logo { width: 168px; height: 168px; border-radius: 36px; image-rendering: pixelated; box-shadow: 0 0 80px rgba(255,140,30,.35); }
+  .hero h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.2; margin: 28px 0 12px; letter-spacing: .5px; }
+  .hero h1 span { background: linear-gradient(90deg, var(--accent2), var(--hot)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p.lead { color: var(--dim); max-width: 660px; margin: 0 auto 28px; font-size: 18px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 12px; font-weight: 600; font-size: 16px;
+    border: 1px solid var(--line); background: var(--panel2); color: var(--text); cursor: pointer;
+  }
+  .btn:hover { text-decoration: none; border-color: var(--accent); }
+  .btn.primary { background: linear-gradient(180deg, var(--accent2), var(--accent)); color: #1a1000; border-color: transparent; }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .ver { margin-top: 14px; font-size: 13px; color: var(--dim); min-height: 20px; }
+
+  section { padding: 44px 0; }
+  section h2 { font-size: 28px; margin: 0 0 8px; }
+  section h2::before { content: ""; display: inline-block; width: 8px; height: 22px; background: var(--accent); border-radius: 2px; margin-right: 12px; vertical-align: -3px; }
+  section .sub { color: var(--dim); margin: 0 0 26px; max-width: 760px; }
+
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+  .card h3 { margin: 0 0 6px; font-size: 18px; }
+  .card p { margin: 0; color: var(--dim); font-size: 15px; }
+  .card .ico { font-size: 26px; margin-bottom: 8px; }
+
+  .dl { display: flex; flex-direction: column; gap: 10px; }
+  .dl .plat { font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+  .dl .meta { color: var(--dim); font-size: 13px; }
+  .dl .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .dl .btn { padding: 9px 16px; font-size: 14px; border-radius: 10px; }
+  .tag { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #2b1d08; color: var(--accent2); border: 1px solid #4a3412; font-weight: 600; }
+  .tag.warn { background: #2a1111; color: #ff9b8a; border-color: #4a1d1d; }
+
+  ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; gap: 14px; }
+  ol.steps li { counter-increment: s; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px 18px 66px; position: relative; }
+  ol.steps li::before {
+    content: counter(s); position: absolute; left: 18px; top: 16px; width: 34px; height: 34px; border-radius: 10px;
+    background: linear-gradient(180deg, var(--accent2), var(--accent)); color: #1a1000; font-weight: 800; display: grid; place-items: center;
+  }
+  ol.steps b { color: var(--text); }
+  ol.steps li { color: var(--dim); }
+  code { background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; font-size: 13.5px; color: var(--accent2); word-break: break-all; }
+  pre { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; overflow-x: auto; margin: 10px 0 0; }
+  pre code { background: none; border: none; padding: 0; }
+
+  .notice { background: #17110a; border: 1px solid #4a3412; border-radius: 16px; padding: 22px; color: #e4cfa4; }
+  .notice h3 { margin: 0 0 8px; color: var(--accent2); }
+  .notice p { margin: 6px 0; font-size: 15px; }
+
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 4px 18px; margin-bottom: 10px; }
+  details summary { cursor: pointer; padding: 12px 0; font-weight: 600; }
+  details p { color: var(--dim); margin: 0 0 14px; }
+
+  footer { border-top: 1px solid var(--line); margin-top: 30px; padding: 28px 0 48px; color: var(--dim); font-size: 13.5px; text-align: center; }
+  footer p { margin: 6px 0; }
+
+  [data-lang="en"] { display: none; }
+  body.en [data-lang="zh"] { display: none; }
+  body.en [data-lang="en"] { display: initial; }
+  body.en div[data-lang="en"], body.en p[data-lang="en"], body.en li[data-lang="en"], body.en h3[data-lang="en"] { display: block; }
+  @media (max-width: 640px) { header.nav nav a.hide-sm { display: none; } .hero { padding-top: 28px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="nav">
+    <a class="brand" href="#top"><img src="logo.png" alt=""><span>2GRecomp</span></a>
+    <nav>
+      <a class="hide-sm" href="#features"><span data-lang="zh">特色</span><span data-lang="en">Features</span></a>
+      <a class="hide-sm" href="#download"><span data-lang="zh">下載</span><span data-lang="en">Download</span></a>
+      <a class="hide-sm" href="#start"><span data-lang="zh">開始使用</span><span data-lang="en">Get started</span></a>
+      <a href="https://github.com/srwfanfan/2GRecomp">GitHub</a>
+      <button class="lang" id="langBtn" type="button">EN</button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <img class="logo" src="logo.png" alt="2GRecomp logo">
+      <h1><span>2GRecomp</span><br>
+        <span style="-webkit-text-fill-color:var(--text);color:var(--text);background:none;font-size:.6em;font-weight:600">
+          <span data-lang="zh">第二次機器人大戰 G 原生化播放器</span><span data-lang="en">A native player for Super Robot Wars 2G</span></span></h1>
+      <p class="lead">
+        <span data-lang="zh">載入你自己的 ROM,就能在 Mac、Windows、Android 上用原生程式遊玩《第2次超級機器人大戰 G》:彩色化、16:9 寬螢幕、增強音效,還能套用 WonderSwan 加強版內容。</span>
+        <span data-lang="en">Load your own ROM and play Super Robot Wars 2G natively on Mac, Windows and Android: colourised graphics, 16:9 widescreen, enhanced audio, and the WonderSwan "enhanced" upgrade pack.</span>
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="#download"><span data-lang="zh">⬇ 前往下載</span><span data-lang="en">⬇ Download</span></a>
+        <a class="btn" href="https://github.com/srwfanfan/2GRecomp/releases"><span data-lang="zh">所有版本</span><span data-lang="en">All releases</span></a>
+      </div>
+      <div class="ver" id="verLine"></div>
+    </div>
+
+    <section id="about">
+      <h2><span data-lang="zh">這是什麼?</span><span data-lang="en">What is it?</span></h2>
+      <p class="sub">
+        <span data-lang="zh">2GRecomp 是一個不含任何遊戲內容的同人播放器。它在載入時分析你提供的 Game Boy ROM,把執行過的程式碼轉成原生模組(桌面版),並在顯示層即時上色、補成寬螢幕。所有改動只發生在記憶體裡,<b>不會修改或輸出你的 ROM</b>。</span>
+        <span data-lang="en">2GRecomp is a fan-made player that ships with no game content at all. When you load a Game Boy ROM it analyses the code, turns the paths that actually run into native modules (desktop builds), and colourises and widens the picture on the display layer. Everything happens in memory – <b>your ROM is never modified or re-distributed</b>.</span>
+      </p>
+    </section>
+
+    <section id="features">
+      <h2><span data-lang="zh">特色</span><span data-lang="en">Features</span></h2>
+      <p class="sub"></p>
+      <div class="grid">
+        <div class="card"><div class="ico">⚡</div>
+          <h3><span data-lang="zh">載入時重編譯</span><span data-lang="en">Load-time recompilation</span></h3>
+          <p><span data-lang="zh">先用直譯器立刻開玩,背景把跑過的路徑編成原生碼,下次啟動直接載入。沒有編譯器的機器(Windows、Android)用直譯器,功能完全相同。</span>
+             <span data-lang="en">Starts instantly in an interpreter while the paths you play are compiled to native code in the background and cached. Machines without a compiler (Windows, Android) simply keep the interpreter – same features.</span></p></div>
+        <div class="card"><div class="ico">🎨</div>
+          <h3><span data-lang="zh">逐圖塊彩色化</span><span data-lang="en">Per-tile colourisation</span></h3>
+          <p><span data-lang="zh">灰階畫面依圖塊內容上色:地形、機體、人像、戰鬥與劇情畫面各有配色,還有多套主題。</span>
+             <span data-lang="en">The grey screen is coloured tile by tile – terrain, mechs, portraits, battle and story scenes – with several themes.</span></p></div>
+        <div class="card"><div class="ico">🖥</div>
+          <h3><span data-lang="zh">16:9 寬螢幕與影音提質</span><span data-lang="en">16:9 widescreen &amp; polish</span></h3>
+          <p><span data-lang="zh">地圖擴成寬螢幕、清晰或平滑縮放、帶限合成音源、殘響與立體聲選項、1x~1.75x 遊戲速度。</span>
+             <span data-lang="en">Widescreen maps, crisp or smooth scaling, band-limited sound synthesis, reverb / stereo options and 1x–1.75x game speed.</span></p></div>
+        <div class="card"><div class="ico">🤖</div>
+          <h3><span data-lang="zh">WonderSwan 加強版升級包</span><span data-lang="en">WonderSwan upgrade pack</span></h3>
+          <p><span data-lang="zh">你另外提供 Compact 2 的 ROM,就會在記憶體中補上古鐵、白騎士、響介、艾克塞蓮、新序章、戰鬥音樂與 Ex 模式。</span>
+             <span data-lang="en">Add your own Compact 2 ROMs and the player patches in Alteisen, Weißritter, Kyosuke, Excellen, a new prologue, battle music and an Ex mode – in memory only.</span></p></div>
+        <div class="card"><div class="ico">🗾</div>
+          <h3><span data-lang="zh">中文版與日版 ROM</span><span data-lang="en">Chinese &amp; Japanese ROMs</span></h3>
+          <p><span data-lang="zh">繁體中文版與日版 SGB Enhanced ROM 都能載入、上色並套用升級包。</span>
+             <span data-lang="en">Both the Traditional-Chinese ROM and the Japanese SGB-Enhanced ROM load, colourise and accept the upgrade pack.</span></p></div>
+        <div class="card"><div class="ico">📱</div>
+          <h3><span data-lang="zh">三個平台、觸控操作</span><span data-lang="en">Three platforms, touch controls</span></h3>
+          <p><span data-lang="zh">macOS、Windows 與 Android(含觸控選單)。起始畫面支援拖放與檔案選擇,也提供修理/補給經驗值與跳過戰鬥動畫等便利選項。</span>
+             <span data-lang="en">macOS, Windows and Android (with a touch menu). Drag-and-drop or pick files on the start screen; quality-of-life options include repair/resupply EXP and skipping battle animations.</span></p></div>
+      </div>
+    </section>
+
+    <section id="download">
+      <h2><span data-lang="zh">下載</span><span data-lang="en">Download</span></h2>
+      <p class="sub"><span data-lang="zh">以下都是最新正式發佈版,檔案放在 GitHub Releases。程式本身不含 ROM,你需要自備。</span>
+        <span data-lang="en">The latest release, hosted on GitHub Releases. The programs contain no ROM – bring your own.</span></p>
+      <div class="grid">
+        <div class="card dl">
+          <div class="plat">🍎 macOS <span class="tag">Apple Silicon</span></div>
+          <div class="meta"><span data-lang="zh">macOS 26 以上、Apple Silicon(arm64)。</span><span data-lang="en">macOS 26 or later, Apple Silicon (arm64).</span></div>
+          <div class="row">
+            <a class="btn primary" data-asset="2GRecomp-macos-arm64.zip" href="https://github.com/srwfanfan/2GRecomp/releases/latest/download/2GRecomp-macos-arm64.zip"><span data-lang="zh">下載 ZIP</span><span data-lang="en">Download ZIP</span> <small class="sz"></small></a>
+          </div>
+        </div>
+        <div class="card dl">
+          <div class="plat">🪟 Windows <span class="tag">x64</span> <span class="tag warn"><span data-lang="zh">實驗性</span><span data-lang="en">experimental</span></span></div>
+          <div class="meta"><span data-lang="zh">Windows 10 / 11 64 位元。解壓縮後執行 <code>2GRecomp.exe</code>,使用直譯器模式。由 CI 自動建置,尚在驗證中。</span><span data-lang="en">Windows 10 / 11, 64-bit. Unzip and run <code>2GRecomp.exe</code> (interpreter mode). Built by CI, still being validated.</span></div>
+          <div class="row">
+            <a class="btn primary" data-asset="2GRecomp-windows-x64.zip" href="https://github.com/srwfanfan/2GRecomp/releases/latest/download/2GRecomp-windows-x64.zip"><span data-lang="zh">下載 ZIP</span><span data-lang="en">Download ZIP</span> <small class="sz"></small></a>
+          </div>
+        </div>
+        <div class="card dl">
+          <div class="plat">🤖 Android <span class="tag">arm64-v8a</span></div>
+          <div class="meta"><span data-lang="zh">Android 7.0(API 24)以上。直譯器模式,內建觸控選單;安裝時需允許「安裝未知來源應用程式」。</span><span data-lang="en">Android 7.0 (API 24)+. Interpreter mode with a touch menu; you need to allow installing from unknown sources.</span></div>
+          <div class="row">
+            <a class="btn primary" data-asset="2GRecomp-android-arm64.apk" href="https://github.com/srwfanfan/2GRecomp/releases/latest/download/2GRecomp-android-arm64.apk"><span data-lang="zh">下載 APK</span><span data-lang="en">Download APK</span> <small class="sz"></small></a>
+          </div>
+        </div>
+        <div class="card dl">
+          <div class="plat">🧩 <span data-lang="zh">其他版本 / 回報問題</span><span data-lang="en">Other builds / feedback</span></div>
+          <div class="meta"><span data-lang="zh">免費提供。到 Releases 看全部歷史版本與更新說明,有問題請到 Issues 回報。</span><span data-lang="en">Free to use. Browse every release and its notes, and report problems in Issues.</span></div>
+          <div class="row">
+            <a class="btn" href="https://github.com/srwfanfan/2GRecomp/releases"><span data-lang="zh">所有版本</span><span data-lang="en">All releases</span></a>
+            <a class="btn" href="https://github.com/srwfanfan/2GRecomp/issues"><span data-lang="zh">回報問題</span><span data-lang="en">Report an issue</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="start">
+      <h2><span data-lang="zh">開始使用</span><span data-lang="en">Get started</span></h2>
+      <p class="sub"><span data-lang="zh">2GRecomp 採 BYOR(Bring Your Own ROM)。你需要合法取得的遊戲檔案。</span><span data-lang="en">2GRecomp is BYOR (Bring Your Own ROM): you need game files you obtained legitimately.</span></p>
+      <ol class="steps">
+        <li><span data-lang="zh"><b>下載並安裝</b>對應平台的版本(見上方)。</span><span data-lang="en"><b>Download and install</b> the build for your platform (above).</span></li>
+        <li><span data-lang="zh"><b>把 ROM 拖進起始畫面</b>(或點卡片選擇檔案)。左邊是第二次超級機器人大戰 G 的 GB ROM(中文版或日版);想要加強版內容,再載入 Compact 2 第一部、第二部的 WonderSwan ROM。程式依內容自動辨識。</span>
+            <span data-lang="en"><b>Drop your ROMs onto the start screen</b> (or click a card to pick a file). The first card is the GB ROM of SRW 2G (Chinese or Japanese); for the enhanced content also load the two Compact 2 WonderSwan ROMs. They are recognised by content.</span></li>
+        <li><span data-lang="zh"><b>按「開始遊戲」</b>(Enter / Start)。方向鍵 / WASD、X / Z = A / B、Enter / Backspace = Start / Select;F2 切換寬螢幕、F11 全螢幕。</span>
+            <span data-lang="en"><b>Press "Start"</b> (Enter / Start). Arrows / WASD, X / Z = A / B, Enter / Backspace = Start / Select; F2 toggles widescreen, F11 fullscreen.</span></li>
+      </ol>
+      <div class="card" style="margin-top:16px">
+        <h3><span data-lang="zh">第一次開啟的系統提示</span><span data-lang="en">First-launch warnings</span></h3>
+        <p><span data-lang="zh"><b>macOS</b>:程式沒有經過 Apple 公證。若出現「已損毀」或「無法驗證開發者」,先把 App 放進「應用程式」,在終端機執行下面的指令,或在 App 上按右鍵 → 打開:</span>
+           <span data-lang="en"><b>macOS</b>: the app is not notarised by Apple. If you see "damaged" or "cannot verify the developer", move it to Applications and run the command below, or right-click → Open:</span></p>
+        <pre><code>xattr -dr com.apple.quarantine /Applications/2GRecomp.app</code></pre>
+        <p style="margin-top:12px"><span data-lang="zh"><b>Windows</b>:SmartScreen 可能提示「未知的發行者」,選「其他資訊 → 仍要執行」。<b>Android</b>:第一次安裝請允許瀏覽器或檔案管理員「安裝未知來源應用程式」。</span>
+           <span data-lang="en"><b>Windows</b>: SmartScreen may warn about an unknown publisher – choose "More info → Run anyway". <b>Android</b>: allow your browser / file manager to install unknown apps the first time.</span></p>
+      </div>
+    </section>
+
+    <section id="legal">
+      <div class="notice">
+        <h3><span data-lang="zh">⚖ 非官方同人工具 · BYOR 聲明</span><span data-lang="en">⚖ Unofficial fan tool · BYOR statement</span></h3>
+        <p><span data-lang="zh">2GRecomp 與 BANPRESTO / Bandai Namco 及 WonderSwan 相關權利人無關,也未獲其授權或背書。《超級機器人大戰》及相關名稱、角色、機體、圖像與音樂的權利屬於原權利人。</span>
+           <span data-lang="en">2GRecomp is not affiliated with, authorised or endorsed by BANPRESTO / Bandai Namco or any WonderSwan rights holder. Super Robot Wars and all related names, characters, mechs, artwork and music belong to their respective owners.</span></p>
+        <p><span data-lang="zh">本專案<b>不附帶、不下載、不散佈</b>任何 ROM、存檔、遊戲圖像或音樂;升級包只在記憶體中修補你自己載入的 ROM,不會把修改後的 ROM 寫回磁碟。第三方元件的授權聲明見 NOTICE。</span>
+           <span data-lang="en">The project <b>does not include, download or distribute</b> any ROM, save, game artwork or music. The upgrade pack only patches the ROM you loaded, in memory – the modified ROM is never written to disk. Third-party licence notices are in NOTICE.</span></p>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <p class="sub"></p>
+      <details><summary><span data-lang="zh">哪裡可以拿到 ROM?</span><span data-lang="en">Where do I get the ROMs?</span></summary>
+        <p><span data-lang="zh">本專案不提供也不協助取得 ROM。請使用你自己合法持有的卡帶、自行傾印取得的檔案。</span><span data-lang="en">We neither provide nor help find ROMs. Please use files dumped from cartridges you legally own.</span></p></details>
+      <details><summary><span data-lang="zh">不載入 WonderSwan ROM 也能玩嗎?</span><span data-lang="en">Can I play without the WonderSwan ROMs?</span></summary>
+        <p><span data-lang="zh">可以。只載入 GB ROM,按下方「不使用升級資料,直接開始」就是原版遊戲加彩色化與寬螢幕。</span><span data-lang="en">Yes. Load only the GB ROM and choose "Start without the upgrade" for the original game plus colourisation and widescreen.</span></p></details>
+      <details><summary><span data-lang="zh">我的存檔放在哪裡?</span><span data-lang="en">Where are my saves?</span></summary>
+        <p><span data-lang="zh">遊戲內存檔寫在 ROM 旁的 <code>&lt;rom&gt;.sav</code>(8 KB,與一般模擬器相容)。進入 Ex 模式時還會留下 <code>.exbak</code> 備份,請一起保管。</span><span data-lang="en">In-game saves are written next to the ROM as <code>&lt;rom&gt;.sav</code> (8 KB, emulator-compatible). Entering Ex mode also leaves a <code>.exbak</code> backup – keep both.</span></p></details>
+      <details><summary><span data-lang="zh">回報問題 / 想參與?</span><span data-lang="en">Found a bug / want to contribute?</span></summary>
+        <p><span data-lang="zh">到 <a href="https://github.com/srwfanfan/2GRecomp/issues">GitHub Issues</a> 回報。請不要在議題或 PR 中附上 ROM 或遊戲素材。</span><span data-lang="en">Open an issue on <a href="https://github.com/srwfanfan/2GRecomp/issues">GitHub</a>. Please never attach ROMs or game assets.</span></p></details>
+    </section>
+  </main>
+
+  <footer>
+    <p>2GRecomp · <a href="https://github.com/srwfanfan/2GRecomp/blob/main/NOTICE">NOTICE</a> · <a href="https://github.com/srwfanfan/2GRecomp">GitHub</a></p>
+    <p><span data-lang="zh">非官方同人專案,與遊戲權利人無關。</span><span data-lang="en">Unofficial fan project, not affiliated with the game's rights holders.</span></p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var REPO = "srwfanfan/2GRecomp";
+  var body = document.body, btn = document.getElementById("langBtn");
+  function setLang(en) {
+    body.classList.toggle("en", en);
+    document.documentElement.lang = en ? "en" : "zh-Hant";
+    btn.textContent = en ? "中文" : "EN";
+    try { localStorage.setItem("lang", en ? "en" : "zh"); } catch (e) {}
+  }
+  var saved = null; try { saved = localStorage.getItem("lang"); } catch (e) {}
+  setLang(saved ? saved === "en" : !/^zh/i.test(navigator.language || "zh"));
+  btn.addEventListener("click", function () { setLang(!body.classList.contains("en")); });
+
+  // Fill in the version and file sizes from the latest GitHub release (the links work without this).
+  fetch("https://api.github.com/repos/" + REPO + "/releases/latest").then(function (r) { return r.ok ? r.json() : null; }).then(function (rel) {
+    if (!rel) return;
+    var line = document.getElementById("verLine");
+    var d = rel.published_at ? new Date(rel.published_at).toLocaleDateString() : "";
+    line.textContent = (rel.name || rel.tag_name) + (d ? "  ·  " + d : "");
+    (rel.assets || []).forEach(function (a) {
+      document.querySelectorAll('[data-asset="' + a.name + '"]').forEach(function (el) {
+        el.href = a.browser_download_url;
+        var s = el.querySelector(".sz");
+        if (s) s.textContent = "(" + (a.size / 1048576).toFixed(1) + " MB)";
+      });
+    });
+  }).catch(function () {});
+})();
+</script>
+</body>
+</html>

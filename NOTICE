@@ -1,0 +1,18 @@
+2GRecomp - notices
+
+2GRecomp is an unofficial fan tool. It is not affiliated with, endorsed by or sponsored by Bandai Namco, Banpresto,
+Sunrise or any other rights holder. "Super Robot Taisen" and all character, machine and company names mentioned are
+trademarks or property of their respective owners and are used only to say which game the program works with.
+
+Bring Your Own ROM
+  The downloads contain no game ROM, no game graphics (screenshots, sprites, portraits, box art), no game music and
+  no text copied from a game. Every change to a game is made to an in-memory copy of a ROM the player supplies; the
+  ROM file is never written.
+
+Third-party components
+  stb_truetype.h                          Sean Barrett / RAD Game Tools, public domain.
+  Zpix pixel font glyph shapes            A few 16x16 glyphs are rasterisations of Zpix by SolidZORO,
+                                          SIL Open Font License 1.1 (https://github.com/SolidZORO/zpix-pixel-font).
+                                          Copyright (c) SolidZORO. The font itself is not included.
+  SDL3                                    zlib license, https://libsdl.org (shipped as a library with the macOS / Windows builds)
+  Beetle/Mednafen WonderSwan libretro core  GPLv2; not included, never shipped.

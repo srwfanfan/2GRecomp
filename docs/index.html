@@ -7,7 +7,7 @@
 <meta name="description" content="2GRecomp:載入你自己的 ROM,在 macOS / Windows / Android 上原生執行《第2次超級機器人大戰G》。彩色化、16:9 寬螢幕、WonderSwan 加強版升級包。BYOR,不含任何遊戲內容。">
 <meta property="og:title" content="2GRecomp - 第二次機器人大戰G 原生化播放器">
 <meta property="og:description" content="BYOR 同人播放器:彩色化、16:9 寬螢幕、加強版升級包。macOS / Windows / Android 下載。">
-<meta property="og:image" content="logo.png">
+<meta property="og:image" content="img/demo01.jpg">
 <link rel="icon" href="favicon.png">
 <style>
   :root {
@@ -104,9 +104,114 @@
   body.en [data-lang="en"] { display: initial; }
   body.en div[data-lang="en"], body.en p[data-lang="en"], body.en li[data-lang="en"], body.en h3[data-lang="en"] { display: block; }
   @media (max-width: 640px) { header.nav nav a.hide-sm { display: none; } .hero { padding-top: 28px; } }
+
+  /* ---------- decoration ---------- */
+  html.js .reveal { opacity: 0; }
+  html.js .reveal.in { opacity: 1; animation: rise .85s cubic-bezier(.2,.7,.2,1) backwards; }
+  html.js .reveal.d1.in { animation-delay: .12s; } html.js .reveal.d2.in { animation-delay: .24s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(26px); } }
+
+  body::before {
+    content: ""; position: fixed; inset: -10%; z-index: -2; pointer-events: none;
+    background:
+      radial-gradient(ellipse 45% 35% at 12% 18%, rgba(255,120,20,.16), transparent 70%),
+      radial-gradient(ellipse 40% 40% at 90% 55%, rgba(255,70,40,.11), transparent 70%),
+      radial-gradient(ellipse 50% 35% at 30% 95%, rgba(255,190,70,.10), transparent 70%);
+    animation: drift 24s ease-in-out infinite alternate;
+  }
+  @keyframes drift { to { transform: translate3d(2.5%, -2%, 0) scale(1.06); } }
+  .stars { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+  .stars i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #ffd98a; box-shadow: 0 0 8px 2px rgba(255,170,60,.7); opacity: 0; animation: twinkle 5s ease-in-out infinite; }
+  @keyframes twinkle { 0%,100% { opacity: 0; transform: scale(.6); } 50% { opacity: .85; transform: scale(1.2); } }
+
+  header.nav { position: sticky; top: 10px; z-index: 20; margin-top: 10px; padding: 10px 18px; border-radius: 16px;
+    background: rgba(16,16,21,.62); border: 1px solid rgba(255,255,255,.07); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); }
+  section { scroll-margin-top: 84px; }
+
+  .hero { padding: 40px 0 18px; }
+  .hero img.logo { width: 112px; height: 112px; border-radius: 26px; animation: bob 6s ease-in-out infinite; box-shadow: 0 0 70px rgba(255,140,30,.45), 0 0 0 1px rgba(255,200,100,.25); }
+  @keyframes bob { 50% { transform: translateY(-6px); } }
+  .hero h1 { margin-top: 20px; }
+  .hero h1 > span:first-child { background: linear-gradient(100deg, #ffe08a, #ff9a1f 35%, #ff5a1f 60%, #ffe08a); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 7s linear infinite; text-shadow: 0 0 40px rgba(255,140,30,.25); }
+  @keyframes shine { to { background-position: 220% 0; } }
+  .btn { transition: transform .2s, box-shadow .2s, border-color .2s, filter .2s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.primary { box-shadow: 0 6px 28px rgba(255,140,30,.35); }
+  .btn.primary:hover { box-shadow: 0 10px 38px rgba(255,140,30,.55); }
+
+  /* the big showcase picture (the battle screen) */
+  .showcase { position: relative; margin: 26px 0 8px; perspective: 1400px; }
+  @media (min-width: 1160px) { .showcase { margin-left: -64px; margin-right: -64px; } }
+  .showcase::before { content: ""; position: absolute; left: 6%; right: 6%; top: 8%; bottom: -6%; z-index: -1; border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(255,130,30,.55), rgba(255,80,30,.22) 45%, transparent 70%); filter: blur(46px); animation: pulse 5s ease-in-out infinite alternate; }
+  @keyframes pulse { to { opacity: .6; transform: scale(1.05); } }
+  .frame { position: relative; padding: 9px; border-radius: 26px; transform-style: preserve-3d; transition: transform .25s ease-out;
+    background: linear-gradient(135deg, #ffe08a, #ff9a1f 30%, #ff5a1f 55%, #ffc65a 80%, #fff0b8); background-size: 250% 250%; animation: frameflow 9s linear infinite;
+    box-shadow: 0 40px 90px rgba(0,0,0,.7), 0 0 0 1px rgba(255,220,150,.4); }
+  @keyframes frameflow { 50% { background-position: 100% 100%; } }
+  .frame .screen { border-radius: 18px; }
+  .screen { position: relative; overflow: hidden; margin: 0; background: #000; line-height: 0; cursor: zoom-in; }
+  .screen img { width: 100%; height: auto; display: block; transition: transform .6s ease; }
+  .screen:hover img { transform: scale(1.025); }
+  .screen::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0, rgba(0,0,0,0) 2px, rgba(0,0,0,.13) 3px, rgba(0,0,0,0) 4px),
+                linear-gradient(115deg, rgba(255,255,255,.14), rgba(255,255,255,0) 32%);
+    box-shadow: inset 0 0 90px rgba(0,0,0,.45); }
+  .badge { position: absolute; z-index: 2; left: 16px; bottom: 16px; line-height: 1.3; font-size: 13.5px; font-weight: 600; color: #ffeec2; padding: 7px 14px; border-radius: 999px;
+    background: rgba(10,8,4,.72); border: 1px solid rgba(255,198,90,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .showcase .badge { font-size: 15px; left: 22px; bottom: 22px; }
+  .corner { position: absolute; width: 22px; height: 22px; border: 2px solid #ffe08a; z-index: 3; pointer-events: none; filter: drop-shadow(0 0 6px rgba(255,170,60,.8)); }
+  .corner.tl { left: 20px; top: 20px; border-right: 0; border-bottom: 0; } .corner.tr { right: 20px; top: 20px; border-left: 0; border-bottom: 0; }
+  .corner.bl { left: 20px; bottom: 20px; border-right: 0; border-top: 0; } .corner.br { right: 20px; bottom: 20px; border-left: 0; border-top: 0; }
+
+  /* gallery */
+  .shots { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+  .shot { margin: 0; position: relative; }
+  .shot .frame { padding: 6px; border-radius: 22px; animation-duration: 14s; }
+  .shot .frame .screen { border-radius: 16px; }
+  .shot figcaption.cap { margin-top: 14px; line-height: 1.55; }
+  .shot figcaption.cap b { display: block; font-size: 17px; color: var(--text); }
+  .shot figcaption.cap span.d { color: var(--dim); font-size: 14.5px; }
+  .shot:hover .frame { box-shadow: 0 30px 80px rgba(0,0,0,.7), 0 0 60px rgba(255,140,30,.35), 0 0 0 1px rgba(255,220,150,.6); }
+  .fine { margin-top: 18px; font-size: 12.5px; color: #77778a; }
+
+  /* the start-screen picture, in a window */
+  .win { margin: 6px 0 22px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,198,90,.35); background: #0b0805; box-shadow: 0 24px 70px rgba(0,0,0,.6), 0 0 70px rgba(255,130,30,.22); }
+  .win .bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; background: linear-gradient(180deg, #1c1710, #120f0a); border-bottom: 1px solid rgba(255,198,90,.2); line-height: 1; }
+  .win .bar i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; } .win .bar i:nth-child(2) { background: #febc2e; } .win .bar i:nth-child(3) { background: #28c840; }
+  .win .bar em { margin-left: 10px; font-style: normal; font-size: 12.5px; color: var(--dim); }
+  .win .screen { border-radius: 0; }
+  .win .screen::after { display: none; }
+
+  /* cards: gold edge + a spotlight that follows the pointer */
+  .card { position: relative; overflow: hidden; transition: transform .25s, border-color .25s, box-shadow .25s; }
+  .card::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(255,170,60,.16), transparent 60%); }
+  .card:hover { transform: translateY(-4px); border-color: rgba(255,170,60,.55); box-shadow: 0 18px 50px rgba(0,0,0,.5), 0 0 40px rgba(255,140,30,.12); }
+  .card:hover::before { opacity: 1; }
+  section h2 { font-size: 30px; letter-spacing: .3px; }
+  section h2::before { box-shadow: 0 0 14px rgba(255,154,31,.8); background: linear-gradient(180deg, var(--accent2), var(--hot)); }
+  ol.steps li, .log .rel, details { transition: border-color .25s, transform .25s; }
+  ol.steps li:hover, .log .rel:hover { border-color: rgba(255,170,60,.5); }
+  .notice { box-shadow: inset 0 0 60px rgba(255,140,30,.05); }
+
+  /* click-to-enlarge */
+  .lb { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 28px; background: rgba(4,3,2,.88); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); cursor: zoom-out; }
+  .lb.on { display: flex; animation: fadein .2s; }
+  .lb img { max-width: min(96vw, 1400px); max-height: 92vh; border-radius: 14px; box-shadow: 0 0 120px rgba(255,130,30,.4); }
+  @keyframes fadein { from { opacity: 0; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html.js .reveal { opacity: 1; }
+  }
+  @media (max-width: 640px) { .shots { grid-template-columns: 1fr; } .showcase .badge { font-size: 12.5px; left: 12px; bottom: 12px; } .corner { display: none; } header.nav { top: 6px; } }
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add("js");</script>
+<div class="stars" id="stars"></div>
+<div class="lb" id="lb"><img alt=""></div>
 <div class="wrap">
   <header class="nav">
     <a class="brand" href="#top"><img src="logo.png" alt=""><span>2GRecomp</span></a>
@@ -137,12 +242,44 @@
       <div class="ver" id="verLine"></div>
     </div>
 
+    <div class="showcase reveal">
+      <div class="frame tilt">
+        <figure class="screen" data-zoom>
+          <img src="img/demo01.jpg" width="1024" height="576" alt="2GRecomp 戰鬥畫面:彩色化與 16:9 寬螢幕 / battle scene, colourised and widescreen">
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <figcaption class="badge"><span data-lang="zh">戰鬥畫面 · 彩色化 + 16:9 寬螢幕</span><span data-lang="en">Battle scene · colour + 16:9 widescreen</span></figcaption>
+        </figure>
+      </div>
+    </div>
+
     <section id="about">
       <h2><span data-lang="zh">這是什麼?</span><span data-lang="en">What is it?</span></h2>
       <p class="sub">
         <span data-lang="zh">2GRecomp 是一個不含任何遊戲內容的同人播放器。它在載入時分析你提供的 Game Boy ROM,把執行過的程式碼轉成原生模組(桌面版),並在顯示層即時上色、補成寬螢幕。所有改動只發生在記憶體裡,<b>不會修改或輸出你的 ROM</b>。</span>
         <span data-lang="en">2GRecomp is a fan-made player that ships with no game content at all. When you load a Game Boy ROM it analyses the code, turns the paths that actually run into native modules (desktop builds), and colourises and widens the picture on the display layer. Everything happens in memory – <b>your ROM is never modified or re-distributed</b>.</span>
       </p>
+    </section>
+
+    <section id="gallery">
+      <h2><span data-lang="zh">畫面一覽</span><span data-lang="en">Screenshots</span></h2>
+      <p class="sub"><span data-lang="zh">以下是 2GRecomp 實際執行的畫面,點一下可以放大。</span><span data-lang="en">Real captures from 2GRecomp running – click to enlarge.</span></p>
+      <div class="shots">
+        <figure class="shot reveal">
+          <div class="frame tilt"><div class="screen" data-zoom>
+            <img src="img/demo02.jpg" width="1024" height="576" loading="lazy" alt="機體資料畫面:白騎士與艾克塞蓮 / unit status: Weißritter and Excellen">
+          </div></div>
+          <figcaption class="cap"><b><span data-lang="zh">加強版升級包</span><span data-lang="en">The upgrade pack</span></b>
+            <span class="d"><span data-lang="zh">白騎士與艾克塞蓮,連同人像、名稱與能力,都補進原版遊戲。</span><span data-lang="en">Weißritter and Excellen – portrait, name and stats – patched into the original game.</span></span></figcaption>
+        </figure>
+        <figure class="shot reveal d1">
+          <div class="frame tilt"><div class="screen" data-zoom>
+            <img src="img/demo03.jpg" width="1024" height="576" loading="lazy" alt="寬螢幕地圖 / widescreen map">
+          </div></div>
+          <figcaption class="cap"><b><span data-lang="zh">寬螢幕地圖</span><span data-lang="en">Widescreen maps</span></b>
+            <span class="d"><span data-lang="zh">地圖往兩側延伸,用滿整個 16:9 螢幕;地形與單位依圖塊上色。</span><span data-lang="en">The map reaches out to both sides and fills the 16:9 screen; terrain and units are coloured per tile.</span></span></figcaption>
+        </figure>
+      </div>
+      <p class="fine"><span data-lang="zh">畫面中的遊戲角色、機體與圖像,版權屬原權利人所有;此處僅作說明用途。</span><span data-lang="en">The characters, mechs and artwork shown belong to their rights holders and appear here for illustration only.</span></p>
     </section>
 
     <section id="features">
@@ -270,6 +407,10 @@
     <section id="start">
       <h2><span data-lang="zh">開始使用</span><span data-lang="en">Get started</span></h2>
       <p class="sub"><span data-lang="zh">2GRecomp 採 BYOR(Bring Your Own ROM)。你需要合法取得的遊戲檔案。</span><span data-lang="en">2GRecomp is BYOR (Bring Your Own ROM): you need game files you obtained legitimately.</span></p>
+      <div class="win reveal">
+        <div class="bar"><i></i><i></i><i></i><em><span data-lang="zh">起始畫面:拖入三個 ROM,按下「開始遊戲」</span><span data-lang="en">Start screen: drop your three ROMs, then press Start</span></em></div>
+        <div class="screen" data-zoom><img src="img/cover.jpg" width="1024" height="527" loading="lazy" alt="起始畫面 / start screen"></div>
+      </div>
       <ol class="steps">
         <li><span data-lang="zh"><b>下載並安裝</b>對應平台的版本(見上方)。</span><span data-lang="en"><b>Download and install</b> the build for your platform (above).</span></li>
         <li><span data-lang="zh"><b>把 ROM 拖進起始畫面</b>(或點卡片選擇檔案)。左邊是第二次超級機器人大戰 G 的 GB ROM(中文版或日版);想要加強版內容,再載入 Compact 2 第一部、第二部的 WonderSwan ROM。程式依內容自動辨識。</span>
@@ -292,8 +433,8 @@
         <h3><span data-lang="zh">非官方同人工具 · BYOR 聲明</span><span data-lang="en">Unofficial fan tool · BYOR statement</span></h3>
         <p><span data-lang="zh">2GRecomp 與 BANPRESTO / Bandai Namco 及 WonderSwan 相關權利人無關,也未獲其授權或背書。《超級機器人大戰》及相關名稱、角色、機體、圖像與音樂的權利屬於原權利人。</span>
            <span data-lang="en">2GRecomp is not affiliated with, authorised or endorsed by BANPRESTO / Bandai Namco or any WonderSwan rights holder. Super Robot Wars and all related names, characters, mechs, artwork and music belong to their respective owners.</span></p>
-        <p><span data-lang="zh">本專案<b>不附帶、不下載、不散佈</b>任何 ROM、存檔、遊戲圖像或音樂;升級包只在記憶體中修補你自己載入的 ROM,不會把修改後的 ROM 寫回磁碟。第三方元件的授權聲明見 NOTICE。</span>
-           <span data-lang="en">The project <b>does not include, download or distribute</b> any ROM, save, game artwork or music. The upgrade pack only patches the ROM you loaded, in memory – the modified ROM is never written to disk. Third-party licence notices are in NOTICE.</span></p>
+        <p><span data-lang="zh">本專案<b>不附帶、不下載、不散佈</b>任何 ROM、存檔、遊戲圖像或音樂(本網頁的截圖僅作說明用途);升級包只在記憶體中修補你自己載入的 ROM,不會把修改後的 ROM 寫回磁碟。第三方元件的授權聲明見 NOTICE。</span>
+           <span data-lang="en">The project <b>does not include, download or distribute</b> any ROM, save, game artwork or music (the screenshots on this page are for illustration only). The upgrade pack only patches the ROM you loaded, in memory – the modified ROM is never written to disk. Third-party licence notices are in NOTICE.</span></p>
       </div>
     </section>
 
@@ -345,6 +486,48 @@
       });
     });
   }).catch(function () {});
+})();
+</script>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // twinkling stars
+  var st = document.getElementById("stars");
+  for (var i = 0; i < 34 && !reduce; i++) {
+    var e = document.createElement("i");
+    e.style.left = (Math.random() * 100) + "%"; e.style.top = (Math.random() * 100) + "%";
+    e.style.animationDelay = (-Math.random() * 5) + "s"; e.style.animationDuration = (3.5 + Math.random() * 4) + "s";
+    var z = 2 + Math.random() * 2.5; e.style.width = e.style.height = z + "px";
+    st.appendChild(e);
+  }
+  // reveal on scroll
+  var items = [].slice.call(document.querySelectorAll("section h2, .card, ol.steps li, .log .rel, details, .notice, .reveal"));
+  items.forEach(function (el) { if (!el.classList.contains("reveal")) el.classList.add("reveal"); });
+  if ("IntersectionObserver" in window && !reduce) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }); }, { threshold: .08, rootMargin: "0px 0px -6% 0px" });
+    items.forEach(function (el) { io.observe(el); });
+  } else items.forEach(function (el) { el.classList.add("in"); });
+  // pointer spotlight on cards
+  document.querySelectorAll(".card").forEach(function (c) {
+    c.addEventListener("pointermove", function (ev) { var r = c.getBoundingClientRect(); c.style.setProperty("--mx", (ev.clientX - r.left) + "px"); c.style.setProperty("--my", (ev.clientY - r.top) + "px"); });
+  });
+  // gentle 3D tilt on the screenshot frames (mouse only)
+  if (!reduce && window.matchMedia && matchMedia("(hover: hover)").matches) {
+    document.querySelectorAll(".tilt").forEach(function (f) {
+      var k = f.closest(".showcase") ? 5 : 7;
+      f.addEventListener("pointermove", function (ev) { var r = f.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width - .5, y = (ev.clientY - r.top) / r.height - .5;
+        f.style.transform = "rotateY(" + (x * k) + "deg) rotateX(" + (-y * k) + "deg)"; });
+      f.addEventListener("pointerleave", function () { f.style.transform = ""; });
+    });
+  }
+  // click to enlarge
+  var lb = document.getElementById("lb"), lbi = lb.querySelector("img");
+  document.querySelectorAll("[data-zoom] img").forEach(function (im) {
+    im.addEventListener("click", function () { lbi.src = im.src; lbi.alt = im.alt; lb.classList.add("on"); });
+  });
+  lb.addEventListener("click", function () { lb.classList.remove("on"); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") lb.classList.remove("on"); });
 })();
 </script>
 </body>

@@ -374,6 +374,13 @@
         <span data-lang="en">The highlights of each version. Full notes and older files are on <a href="https://github.com/srwfanfan/2GRecomp/releases">GitHub Releases</a>.</span></p>
       <div class="log">
         <div class="rel">
+          <h3><a href="https://github.com/srwfanfan/2GRecomp/releases/tag/v2.4.2">v2.4.2</a> <time>2026-12-09</time></h3>
+          <ul>
+          <li><span data-lang="zh"><b>全裝甲鋼彈的超級重錘威力提升到 2800</b>(原 2200),命中 +20、射程 1 不變。</span><span data-lang="en"><b>The Full Armor Gundam's Super Hammer (超級重錘) is now power 2800</b> (was 2200); hit +20 and range 1 are unchanged.</span></li>
+          <li><span data-lang="zh"><b>超級重錘的 HD-2.5D 演出不再蓋住圖樣</b>:以前鐵球與鐵鏈被當成光束,畫成一條發光的藍白光柱,看不出重錘的樣子。現在鐵球(帶刺)與鐵鏈保持遊戲原本的像素,像機體一樣受光、帶一點金屬反光,打中時也不再有大片光暈。</span><span data-lang="en"><b>The Super Hammer's HD-2.5D effect no longer hides the weapon</b>: the spiked ball and the chain used to be taken for a beam and drawn as a glowing blue-white bar. They now stay the game's own pixels, lit like the fighters with a little metal shine, and the hit no longer floods the screen with glow.</span></li>
+          </ul>
+        </div>
+        <div class="rel">
           <h3><a href="https://github.com/srwfanfan/2GRecomp/releases/tag/v2.4.1">v2.4.1</a> <time>2026-12-08</time></h3>
           <ul>
           <li><span data-lang="zh"><b>修復變形後的機體在 3D 地圖顯示成地圖小圖示</b>:例如美達斯變形後,3D 地圖上的機體會退回成平面的 16×16 地圖圖示,而不是戰鬥畫面的樣子。原因是升級包為了騰出空間,會把內容完全相同的舊版圖塊配置記錄合併,變形後那一型的記錄剛好和「沒有圖片的預設記錄」相同,被誤判為沒有自己的戰鬥圖。現在改成同時比對圖塊配置記錄與圖塊資料,變形後的機體會正常顯示戰鬥樣子。</span><span data-lang="en"><b>Fixed a transformed unit showing as a flat map icon in the 3D map</b>: after Metas transforms, its 3D map figure fell back to the 16x16 map icon instead of its battle picture. To make room, the upgrade pack merges stock layout records that are byte-for-byte equal, and the transformed form's record happened to equal the default "no picture" record, so it was taken for a unit without a picture of its own. The check now compares the layout record together with the tile data, so a transformed unit keeps its battle look.</span></li>

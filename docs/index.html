@@ -374,6 +374,13 @@
         <span data-lang="en">The highlights of each version. Full notes and older files are on <a href="https://github.com/srwfanfan/2GRecomp/releases">GitHub Releases</a>.</span></p>
       <div class="log">
         <div class="rel">
+          <h3><a href="https://github.com/srwfanfan/2GRecomp/releases/tag/v2.3.8">v2.3.8</a> <time>2026-12-08</time></h3>
+          <ul>
+          <li><span data-lang="zh"><b>修復武器演出時 3D 戰鬥畫面消失</b>:當攻擊方出手後輪到防守方,防守方的機體若一開始就是用精靈圖畫出,會被誤認成武器特效,整段光束演出 3D 視圖找不到任何機體而退回原本的 2D 畫面。現在遊戲換了另一台機體時會重新辨認,防守方機體與光束都留在 HD-2.5D 場景裡。</span><span data-lang="en"><b>Fixed the 3D battle view dropping out during a weapon animation</b>: when the defender's turn came after the attacker's and its machine was drawn as sprites from the first frame, it was taken for a weapon effect; the 3D view then found no fighter during the whole beam and fell back to the plain 2D picture. The unit pictures remembered from the machine that was on screen before are now dropped when another machine comes, so the defender and the beam stay in the HD-2.5D scene.</span></li>
+          <li><span data-lang="zh"><b>3D 武器渲染更順暢</b>:光束、粒子與泛光改成多執行緒按列分帶繪製(每個像素的混合順序不變,畫面逐位元相同),光束畫面每幀約快 3~5 毫秒。</span><span data-lang="en"><b>Smoother 3D weapon rendering</b>: the beams, particles and bloom are now drawn in bands of rows on a few threads (every pixel is blended in the same order, so the picture is bit for bit the same); a frame with a beam takes about 3 to 5 ms less.</span></li>
+          </ul>
+        </div>
+        <div class="rel">
           <h3><a href="https://github.com/srwfanfan/2GRecomp/releases/tag/v2.3.7">v2.3.7</a> <time>2026-12-08</time></h3>
           <ul>
           <li><span data-lang="zh"><b>修復標題畫面選單的「ー」字</b>:日版與簡中版標題選單(スタート / コンティニュー / ロード)裡的長音符號「ー」以前被染成標誌的紫色,看起來像和文字斷開。這個符號與標誌底邊用的是同一張圖塊,現在標誌的顏色只用在標誌本身,選單文字一律是白色。</span><span data-lang="en"><b>Fixed the "ー" in the title menu</b>: in the Japanese game and the Simplified Chinese game the long-vowel mark "ー" in the title menu (スタート / コンティニュー / ロード) was coloured with the logo's purple and looked cut off from the word. The mark is the same tile picture as a bottom-edge tile of the logo; the logo colour is now used on the logo only, and the menu text is plain white.</span></li>

@@ -374,6 +374,12 @@
         <span data-lang="en">The highlights of each version. Full notes and older files are on <a href="https://github.com/srwfanfan/2GRecomp/releases">GitHub Releases</a>.</span></p>
       <div class="log">
         <div class="rel">
+          <h3><a href="https://github.com/srwfanfan/2GRecomp/releases/tag/v2.4.3">v2.4.3</a> <time>2026-12-09</time></h3>
+          <ul>
+          <li><span data-lang="zh"><b>修復取消移動時 3D 地圖的「待機」指令框跳動</b>:移動單位後按取消鍵,機體回到原位的那幾格地圖,遊戲會花幾幀重畫,這時磁磚和地形表暫時對不上,貼著指令框的地圖格(機體的灰色小圖示、旁邊的樹林等)被誤併進指令框,讓框多出一排地圖、變高,而指令框是依大小置中的,於是整個框跳到另一個位置,還帶著一小塊地圖。現在指令框只以視窗本身的磁磚(邊框、資訊框底紙、血條、頭像)為界,框的大小與位置不再變動。</span><span data-lang="en"><b>Fixed the command box jumping in the 3D map when a move is cancelled</b>: after a unit moves and B takes it back, the game needs a few frames to redraw the cells the unit returns to, and the tiles under the 待機 box briefly differ from the terrain table. Those map cells (the unit's small grey icon, a forest cell beside it) were joined to the box, which made it a row taller; since the menu is centred by its size, the whole box jumped to another place and dragged a piece of the map along. The panel is now bounded by the window's own tiles (frame, information-box paper, bars, faces), so its size and place stay put.</span></li>
+          </ul>
+        </div>
+        <div class="rel">
           <h3><a href="https://github.com/srwfanfan/2GRecomp/releases/tag/v2.4.2">v2.4.2</a> <time>2026-12-09</time></h3>
           <ul>
           <li><span data-lang="zh"><b>全裝甲鋼彈的超級重錘威力提升到 2800</b>(原 2200),命中 +20、射程 1 不變。</span><span data-lang="en"><b>The Full Armor Gundam's Super Hammer (超級重錘) is now power 2800</b> (was 2200); hit +20 and range 1 are unchanged.</span></li>

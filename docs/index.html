@@ -87,7 +87,11 @@
   details p { color: var(--dim); margin: 0 0 14px; }
 
 
-  .log { display: grid; gap: 14px; }
+  .log { display: grid; gap: 14px; position: relative; }
+  .log.scroll { overflow-y: auto; overscroll-behavior: contain; padding-right: 8px; scrollbar-width: thin; scrollbar-color: rgba(255,170,60,.55) transparent; }
+  .log.scroll::-webkit-scrollbar { width: 8px; }
+  .log.scroll::-webkit-scrollbar-thumb { background: rgba(255,170,60,.45); border-radius: 8px; }
+  .log-more { margin: 10px 0 0; text-align: center; color: var(--dim); font-size: 13px; }
   .log .rel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; }
   .log .rel h3 { margin: 0 0 6px; font-size: 17px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
   .log .rel h3 a { color: var(--text); }
@@ -374,6 +378,15 @@
         <span data-lang="en">The highlights of each version. Full notes and older files are on <a href="https://github.com/srwfanfan/2GRecomp/releases">GitHub Releases</a>.</span></p>
       <div class="log">
         <div class="rel">
+          <h3><a href="https://github.com/srwfanfan/2GRecomp/releases/tag/v2.4.14">v2.4.14</a> <time>2026-12-11</time></h3>
+          <ul>
+          <li><span data-lang="zh"><b>V2 高達的 MAP 炮「光之翼」在 HD-2.5D 下重新設計</b>:原本是兩片平面的白色新月,現在 V2 背後長出一對粉紅色的光翼,是兩道長長的光焰,呈 V 字形展開,中心白熱、外圍粉紅,尖端分成幾條會閃動的細尖,旁邊有光粒飄散。V2 移動時翅膀會跟著遊戲原本的節奏拍動(張開、收攏),尖端隨飛行方向向後拖;出現與消失都有漸變。</span><span data-lang="en"><b>V2 Gundam's Wings of Light MAP weapon is redone in HD-2.5D</b>: instead of two flat white crescents, V2 now grows a pair of pink wings of light on its back: two long flame-like rays in a V, white-hot in the middle and pink at the rim, with a ragged end of flickering fingers and sparkles drifting off. The wings flap (open and shut) in the game's own rhythm while V2 flies, the tips trail behind the flight, and they fade in and out.</span></li>
+          <li><span data-lang="zh"><b>太空地圖上沒有星星的空格補上星星</b>:3D 地圖為了不太擠,只留五分之一的小行星格與大型小行星格的岩石,其餘的格子拿掉岩石後原本只塗成一片深藍,看起來像空了。現在這些格子和旁邊的普通太空格一樣有星點。</span><span data-lang="en"><b>Stars on the empty-looking cells of the space map</b>: the 3D map keeps the rock of only one asteroid cell in five (and of one big-asteroid cell in five); the others lost their rock and were painted flat dark blue, so they looked empty. They now show the same stars as the plain space cells beside them.</span></li>
+          <li><span data-lang="zh"><b>App 的更新通知會列出最近三個版本的重點</b>:「發現新版本」視窗裡,列出比你目前版本新的最近三個版本的標題(中文或英文,依字型)。內容來自網頁的更新日誌;讀不到時就只顯示原本的簡單視窗。</span><span data-lang="en"><b>The app's update notice lists what the last three versions bring</b>: the "new version" window lists the headlines of the newest three versions that are newer than yours (Chinese or English, by font). They come from the web changelog; when they cannot be read the window is the plain one as before.</span></li>
+          <li><span data-lang="zh"><b>網頁更新日誌預設只顯示最近三次更新</b>:更早的版本在方框內往下捲動即可看到。</span><span data-lang="en"><b>The web changelog shows the latest three updates by default</b>: scroll down inside the box for the older ones.</span></li>
+          </ul>
+        </div>
+        <div class="rel">
           <h3><a href="https://github.com/srwfanfan/2GRecomp/releases/tag/v2.4.13">v2.4.13</a> <time>2026-12-11</time></h3>
           <ul>
           <li><span data-lang="zh"><b>Android / iOS:選 ROM 時可以連同存檔(.sav)一起選</b>(已在 Android 15 實機測過):檔案選擇器改成可多選,長按 ROM、再點同名的 .sav,按「選取」,存檔就會用在這個遊戲上(進「ロード」可看到原本的進度)。選好 ROM 後畫面會提示這個做法,選到存檔會顯示「Save loaded」。選到的 .sav 只放在暫存資料夾,不會直接蓋掉 App 內部已有的同名存檔。Mac 與 Windows 不變,仍直接讀 ROM 旁邊的 .sav。</span><span data-lang="en"><b>Android / iOS: choose the save (.sav) together with the ROM</b> (tested on an Android 15 phone): the file picker now takes several files. Long-press the ROM, tap the .sav of the same name, and press Select; the save is used for that game (the "ロード" screen shows the old progress). After the ROM is chosen a hint tells how, and a chosen save shows "Save loaded". The chosen .sav goes only into a scratch folder, so it never overwrites a save of the same name the app already has. Mac and Windows are unchanged: they still read the .sav beside the ROM.</span></li>
@@ -595,6 +608,7 @@
           </ul>
         </div>
       </div>
+      <p class="log-more" id="logMore" hidden><span data-lang="zh">↓ 往下捲動查看更早的更新</span><span data-lang="en">↓ Scroll down for older updates</span></p>
     </section>
 
     <section id="start">
@@ -663,7 +677,24 @@
   }
   var saved = null; try { saved = localStorage.getItem("lang"); } catch (e) {}
   setLang(saved ? saved === "en" : !/^zh/i.test(navigator.language || "zh"));
-  btn.addEventListener("click", function () { setLang(!body.classList.contains("en")); });
+  btn.addEventListener("click", function () { setLang(!body.classList.contains("en")); fitLog(); });
+
+  // The changelog shows the latest three updates; the box scrolls for the older ones.
+  var SHOW = 3;
+  function fitLog() {
+    var log = document.querySelector(".log"), more = document.getElementById("logMore");
+    if (!log) return;
+    var rels = log.querySelectorAll(".rel");
+    log.classList.remove("scroll"); log.style.maxHeight = "";
+    if (rels.length <= SHOW) { if (more) more.hidden = true; return; }
+    var last = rels[SHOW - 1];
+    log.style.maxHeight = (last.offsetTop + last.offsetHeight + 2) + "px";
+    log.classList.add("scroll");
+    if (more) more.hidden = false;
+  }
+  fitLog();
+  window.addEventListener("resize", fitLog);
+  window.addEventListener("load", fitLog);
 
   // Fill in the version and file sizes from the latest GitHub release (the links work without this).
   fetch("https://api.github.com/repos/" + REPO + "/releases/latest").then(function (r) { return r.ok ? r.json() : null; }).then(function (rel) {
@@ -695,7 +726,7 @@
     st.appendChild(e);
   }
   // reveal on scroll
-  var items = [].slice.call(document.querySelectorAll("section h2, .card, ol.steps li, .log .rel, details, .notice, .reveal"));
+  var items = [].slice.call(document.querySelectorAll("section h2, .card, ol.steps li, .log, details, .notice, .reveal"));
   items.forEach(function (el) { if (!el.classList.contains("reveal")) el.classList.add("reveal"); });
   if ("IntersectionObserver" in window && !reduce) {
     var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }); }, { threshold: .08, rootMargin: "0px 0px -6% 0px" });
